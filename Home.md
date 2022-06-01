@@ -1,466 +1,96 @@
-# Usage for Rebage API
-The Rebage API Usage wiki records documentation on using the APIs built into the Rebage app.
-Sample data is provided for the request as an example of usage along with detailed information
-from each endpoint, as well as the response from each endpoint.
+## Rebage - Cloud Computing
 
-## Base URL
+_The cloud technology used in Rebage_
 
-API Base URL: https://rebage.uc.r.appspot.com/
+##### Powered by:
 
-## User Authentication
+<img src="https://www.gstatic.com/devrel-devsite/prod/v6cd15f45ec209c8961e07ea7e57ed9a0e9da4333bc915e67d1fcd2b2a9ec62d1/cloud/images/cloud-logo.svg" width="125"/>
 
-In this section, is how to authenticate a user and how to retrieve the user's
-information.
+Google Cloud Platform, offered by Google, is a suite of cloud computing services
+that runs on the same infrastructure that Google uses internally for its
+end-user products, such as Google Search, Gmail, Google Drive, and YouTube.
 
-### Regular Authentication
+The cloud technology that used in this project:
 
--   [Signup](#signup)
+-   **Google Cloud Platform** (suite of cloud computing services)
+-   **Cloud SQL** (for app database - dev environment)
+-   **App Engine** (for deploying the app)
+-   **Vertex AI** (for machine learning)
 
-    POST /api/user/signup
+### Important Notes
 
-Request:
+-   The folder called **_`"endpoint"`_** contains the code for the backend of
+    the web-app. This backend code is used to handle the requests and send the
+    response to the client. The backend code is written in Express.js. Now, the
+    backend code is not used in this project because not suitable.
 
-```JSON
-{
-    "name": string,
-    "email": string,
-    "password": string
-}
+-   The folder called **_`"endpoint"`_** is project in the
+    `internal implementation stage`, the service and the account used is a
+    personal account. The changes made are an application testing that is
+    expected to be perfect when the application enters the final stage.
+
+-   The folder called **_`"final-endpoint"`_** contains the code for the backend
+    of the mobile-app. This backend code is used to handle the requests and send
+    the response to the client. The backend code is written in Node.js with
+    Express.js framework. Currently, the backend code is used in this project
+    because of the suitable.
+
+-   The folder called **_`"final-endpoint"`_** is project in the
+    `actual implementation stage`, the service and the account used is a
+    educational account purpose from Bangkit 2022. The changes made are an
+    application testing that is expected to be perfect when the application
+    enters the final stage.
+
+### Cloud SQL
+
+This sql service **`has been deployed`** (dev environment).
+
+Service details:
+
+```YAML
+Database Type   : PostgreSQL
+Version         : 14
+vCPUs           : 1
+Memory          : 614.4 MB
+Storage         : 10 GB
 ```
 
-Response:
+Docs: [cloud-sql-postgres-docs](https://cloud.google.com/sql/docs/postgres/)
 
-```JSON
-{
-    "success": true,
-    "data": {
-        "id": integer,
-        "name": string,
-        "email": string,
-        "photo": string | null,
-        "token": string
-    }
-}
+### App Engine
+
+This app service **`has been deployed`**.
+
+Service details:
+
+```YAML
+runtime: nodejs
+env: flex
+manual_scaling:
+    instances: 1
+resources:
+    cpu: 2
+    memory_gb: 4
+    disk_size_gb: 10
 ```
 
--   [Signin](#signin)
+Docs:
+[app-engine-docs](https://cloud.google.com/appengine/docs/standard/nodejs/runtime)
 
-    POST /api/user/signin
+### Vertex AI
 
-Request:
+This service model **`has been deployed`**.
 
-```JSON
-{
-    "email": string,
-    "password": string
-}
+Detail info:
+
+```YAML
+Model name      : ssd_100k
+Region          : us-central1
+Version         : 1
+Endpoint name   : rebage-models-endpoint
 ```
 
-Response:
+Docs: [ai-platform-docs](https://cloud.google.com/ai-platform/docs/).
 
-```JSON
-{
-    "success": true,
-    "data": {
-        "id": integer,
-        "name": string,
-        "email": string,
-        "photo": string | null,
-        "token": string
-    }
-}
-```
-
-### Google Authentication
-
--   [Google Auth](#google-auth)
-
-    POST /api/user/auth-google
-
-Request:
-
-```JSON
-{
-    "idToken": string
-}
-```
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": {
-        "id": integer,
-        "name": string,
-        "email": string,
-        "photo": string | null,
-        "token": string
-    }
-}
-```
-
-### Get User Information
-
--   [Get User Info](#user)
-
-    GET /api/user
-    Authorization (Bearer Token):
-
-```JSON
-{
-    "token": string
-}
-```
-
-## Articles
-
-The application contains static articles which will be provided by the application user.
-
-### Adding Articles
-
--   [Post Article](#article)
-
-    POST /api/article
-
-Request:
-
-```JSON
-{
-    "title": string,
-    "author": string,
-    "source": string,
-    "body": string,
-    "category": string [reduce | reuse],
-    "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-    "photo": string[]
-}
-```
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": {
-        "title": string,
-        "author": string,
-        "source": string,
-        "body": string,
-        "category": string [reduce | reuse],
-        "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-        "photo": string[],
-        "createdAt": timestamp,
-        "updatedAt": timestamp,
-        "id": integer
-    }
-}
-```
-
-### Retrieving all Articles
-
--   [Get Articles](#articles)
-
-    GET /api/articles
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": integer,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
-}
-```
-
-### Retrieving Article by Id
-
-- [Get Article by Id](#article-byId)
-
-    GET /api/article/:articleId
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": articleId,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
-}
-```
-
-### Retrieving filtered Article data
-
--   [Get Filtered Article](#filter-articles)
-
-    GET /api/articles?`params`=`value`
-
-The `params` and `value` list:
-
-#### Fitering by Category
-
-- ?category=`reduce` | `reuse`
-
-    GET /api/articles?category=reduce
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": integer,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": "reduce",
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
-}
-```
-
-#### Fitering by Category Garbage
-
-- ?categoryGarbage=`botolkaca` | `botolplastik` | `kaleng` | `kardus` | `karet` | `kertas` | `plastik` | `sedotan`
-
-    GET /api/articles?categoryGarbage=botolkaca
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": integer,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string,
-            "garbageCategory": "botolkaca",
-            "photo": string[]
-        }
-    ]
-}
-```
-
-#### Fitering by Size
-
-- ?size=`1` | `2` | `...` | `integer`
-
-    GET /api/articles?size=1
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": integer,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
-}
-```
-
-#### Fitering by Page
-
-- ?page=`1` | `2` | `...` | `integer`
-
-    GET /api/articles?page=1 (only article in page 1 response)
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": integer,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
-}
-```
-
-## Garbage
-
-Contains data on 8 items in the form of a list including:
-- botolkaca
-- botolplastik
-- kaleng
-- kardus
-- karet
-- kertas
-- plastik
-- sedotan
-
-### Adding Garbage
-
--   [Post Garbage](#garbage)
-
-    POST /api/garbage
-
-Request:
-
-```JSON
-{
-    "createdAt": timestamp,
-    "updatedAt": timestamp,
-    "id": integer,
-    "name": string,
-    "price": integer,
-    "image": string
-}
-```
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": {
-        "createdAt": timestamp,
-        "updatedAt": timestamp,
-        "id": integer,
-        "name": string,
-        "price": integer,
-        "image": string
-    }
-}
-```
-
-### Retrieving all Garbages
-
--   [Get Garbages](#garbages)
-
-    GET /api/garbages
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": string,
-            "name": string,
-            "price": integer,
-            "image": string
-        },
-        ...
-    ]
-}
-```
-
-## Detection
-
-To perform visual detection in the form of an image that will be predicted
-at the Vertex AI endpoint, then return the results.
-
-### Request Image for Object Detection
-
--   [Detection](#detection)
-
-    POST /api/detection
-
-Request:
-
-```
-Key     : image
-Value   : your-images.jpg (format can be: .jpeg/jpg | .png | .gif | .bmp | .ico)
-```
-
-Response:
-
-```JSON
-{
-    "success": true,
-    "data": {
-        "image": string,
-        "result": {
-            "bounding_boxes": [
-                [
-                    number,
-                    number,
-                    number,
-                    number
-                ]
-            ],
-            "label_detections": [
-                string
-            ],
-            "scores": [
-                number
-            ]
-        }
-    }
-}
-```
-
-## Contributor
-
-Thanks goes to wonderful people who have contributed to this API:
-
-<table>
-  <tr>
-  <!-- Person 1 -->
-    <td align="center"><a href="https://github.com/bagus2x"><img src="https://avatars.githubusercontent.com/u/54665358?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Tubagus Saifulloh</b></sub></a><br /><a href="https://github.com/bagus2x" title="Cloud">☁️</a><a href="https://github.com/bagus2x" title="Mobile">📱</a></td>
-<!-- Person 2 -->
-    <td align="center"><a href="https://github.com/bydzen"><img src="https://avatars.githubusercontent.com/u/42274355?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Sultan Kautsar</b></sub></a><br /><a href="https://github.com/bydzen" title="Cloud">☁️</a><a href="https://github.com/bydzen" title="GCP">🌐</a></td>
-<!-- Person 3 -->
-    <td align="center"><a href="https://github.com/Hanifahmarta"><img src="https://avatars.githubusercontent.com/u/105196353?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Hanifah Marta</b></sub></a><br /><a href="https://github.com/Hanifahmarta" title="Cloud">☁️</a><a href="https://github.com/Hanifahmarta" title="GCP">🌐</a></td>
-  </tr>
-</table>
-
-**Thats All. Thank you!**
+This application still `under development` changes are expected to be perfect
+when the application enters the final stage.
