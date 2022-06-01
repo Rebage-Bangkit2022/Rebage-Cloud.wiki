@@ -71,6 +71,8 @@ Response:
 }
 ```
 
+### Google Authentication
+
 -   [Google Auth](#google-auth)
 
     POST /api/user/auth-google
@@ -98,6 +100,8 @@ Response:
 }
 ```
 
+### Get User Information
+
 -   [Get User Info](#user)
 
     GET /api/user
@@ -108,6 +112,12 @@ Response:
     "token": string
 }
 ```
+
+## Articles
+
+The application contains static articles which will be provided by the application user.
+
+### Adding Articles
 
 -   [Post Article](#article)
 
@@ -147,6 +157,8 @@ Response:
 }
 ```
 
+### Retrieving all Articles
+
 -   [Get Articles](#articles)
 
     GET /api/articles
@@ -173,11 +185,42 @@ Response:
 }
 ```
 
+### Retrieving Article by Id
+
+- [Get Article by Id](#article-byId)
+
+    GET /api/article/:articleId
+
+```JSON
+{
+    "success": true,
+    "data": [
+        {
+            "createdAt": timestamp,
+            "updatedAt": timestamp,
+            "id": articleId,
+            "title": string,
+            "author": string,
+            "source": string,
+            "body": string,
+            "category": string [reduce | reuse],
+            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "photo": string[]
+        }
+    ]
+}
+```
+
+### Retrieving filtered Article data
+
 -   [Get Filtered Article](#filter-articles)
 
     GET /api/articles?`params`=`value`
 
 The `params` and `value` list:
+
+#### Fitering by Category
+
 - ?category=`reduce` | `reuse`
 
     GET /api/articles?category=reduce
@@ -203,6 +246,8 @@ Response:
     ]
 }
 ```
+
+#### Fitering by Category Garbage
 
 - ?categoryGarbage=`botolkaca` | `botolplastik` | `kaleng` | `kardus` | `karet` | `kertas` | `plastik` | `sedotan`
 
@@ -230,9 +275,11 @@ Response:
 }
 ```
 
+#### Fitering by Size
+
 - ?size=`1` | `2` | `...` | `integer`
 
-    GET /api/articles?size=1 (only 1 article response)
+    GET /api/articles?size=1
 
 Response:
 
@@ -255,6 +302,8 @@ Response:
     ]
 }
 ```
+
+#### Fitering by Page
 
 - ?page=`1` | `2` | `...` | `integer`
 
@@ -281,6 +330,20 @@ Response:
     ]
 }
 ```
+
+## Garbage
+
+Contains data on 8 items in the form of a list including:
+- botolkaca
+- botolplastik
+- kaleng
+- kardus
+- karet
+- kertas
+- plastik
+- sedotan
+
+### Adding Garbage
 
 -   [Post Garbage](#garbage)
 
@@ -315,6 +378,8 @@ Response:
 }
 ```
 
+### Retrieving all Garbages
+
 -   [Get Garbages](#garbages)
 
     GET /api/garbages
@@ -337,6 +402,13 @@ Response:
     ]
 }
 ```
+
+## Detection
+
+To perform visual detection in the form of an image that will be predicted
+at the Vertex AI endpoint, then return the results.
+
+### Request Image for Object Detection
 
 -   [Detection](#detection)
 
