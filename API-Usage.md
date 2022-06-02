@@ -1,4 +1,5 @@
 # Usage for Rebage API
+
 The Rebage API Usage wiki records documentation on using the APIs built into the Rebage app.
 Sample data is provided for the request as an example of usage along with detailed information
 from each endpoint, as well as the response from each endpoint.
@@ -105,7 +106,8 @@ Response:
 -   [Get User Info](#user)
 
     GET /api/user
-    Authorization (Bearer Token):
+
+Authorization with Bearer Token:
 
 ```JSON
 {
@@ -187,7 +189,7 @@ Response:
 
 ### Retrieving Article by Id
 
-- [Get Article by Id](#article-byId)
+-   [Get Article by Id](#article-byId)
 
     GET /api/article/:articleId
 
@@ -221,7 +223,7 @@ The `params` and `value` list:
 
 #### Fitering by Category
 
-- ?category=`reduce` | `reuse`
+-   ?category=`reduce` | `reuse`
 
     GET /api/articles?category=reduce
 
@@ -249,7 +251,7 @@ Response:
 
 #### Fitering by Category Garbage
 
-- ?categoryGarbage=`botolkaca` | `botolplastik` | `kaleng` | `kardus` | `karet` | `kertas` | `plastik` | `sedotan`
+-   ?categoryGarbage=`botolkaca` | `botolplastik` | `kaleng` | `kardus` | `karet` | `kertas` | `plastik` | `sedotan`
 
     GET /api/articles?categoryGarbage=botolkaca
 
@@ -277,7 +279,7 @@ Response:
 
 #### Fitering by Size
 
-- ?size=`1` | `2` | `...` | `integer`
+-   ?size=`1` | `2` | `...` | `integer`
 
     GET /api/articles?size=1
 
@@ -305,9 +307,9 @@ Response:
 
 #### Fitering by Page
 
-- ?page=`1` | `2` | `...` | `integer`
+-   ?page=`1` | `2` | `...` | `integer`
 
-    GET /api/articles?page=1 (only article in page 1 response)
+    GET /api/articles?page=1
 
 Response:
 
@@ -334,14 +336,15 @@ Response:
 ## Garbage
 
 Contains data on 8 items in the form of a list including:
-- botolkaca
-- botolplastik
-- kaleng
-- kardus
-- karet
-- kertas
-- plastik
-- sedotan
+
+-   botolkaca
+-   botolplastik
+-   kaleng
+-   kardus
+-   karet
+-   kertas
+-   plastik
+-   sedotan
 
 ### Adding Garbage
 
