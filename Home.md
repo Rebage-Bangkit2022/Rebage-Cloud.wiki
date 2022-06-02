@@ -44,12 +44,12 @@ The cloud technology that used in this project:
 ## Technology Used
 
 There are three uses of technology in Google Cloud. Among them are Cloud SQL,
-App Engine, and Vertex AI. These three services are used as application service needs
-on the cloud side to process all requests and data services.
+App Engine, and Vertex AI. These three services are used as application service
+needs on the cloud side to process all requests and data services.
 
 ### Cloud SQL
 
-This sql service **`has been deployed`** (dev environment).
+This sql service **`has been deployed`** on devevelopment environment.
 
 Service details:
 
