@@ -1,12 +1,13 @@
 # Usage for Rebage API
 
-The Rebage API Usage wiki records documentation on using the APIs built into the Rebage app.
-Sample data is provided for the request as an example of usage along with detailed information
-from each endpoint, as well as the response from each endpoint.
+The Rebage API Usage wiki records documentation on using the APIs built into the
+Rebage app. Sample data is provided for the request as an example of usage along
+with detailed information from each endpoint, as well as the response from each
+endpoint.
 
 ## Base URL
 
-API Base URL: https://rebage.uc.r.appspot.com/
+API Base URL: https://rebage-bydzen.as.r.appspot.com/
 
 ## User Authentication
 
@@ -15,7 +16,7 @@ information.
 
 ### Regular Authentication
 
--   [Signup](#signup)
+-   [Signup](#post-signup)
 
     POST /api/user/signup
 
@@ -44,7 +45,7 @@ Response:
 }
 ```
 
--   [Signin](#signin)
+-   [Signin](#post-signin)
 
     POST /api/user/signin
 
@@ -74,7 +75,7 @@ Response:
 
 ### Google Authentication
 
--   [Google Auth](#google-auth)
+-   [Google Auth](#post-google-auth)
 
     POST /api/user/auth-google
 
@@ -103,7 +104,7 @@ Response:
 
 ### Get User Information
 
--   [Get User Info](#user)
+-   [Get User](#get-user)
 
     GET /api/user
 
@@ -115,13 +116,31 @@ Authorization with Bearer Token:
 }
 ```
 
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "createdAt": string,
+        "updatedAt": string,
+        "id": integer,
+        "name": string,
+        "email": string,
+        "password": string,
+        "photo": string
+    }
+}
+```
+
 ## Articles
 
-The application contains static articles which will be provided by the application user.
+The application contains static articles which will be provided by the
+application user.
 
 ### Adding Articles
 
--   [Post Article](#article)
+-   [Post Article](#post-article)
 
     POST /api/article
 
@@ -134,7 +153,7 @@ Request:
     "source": string,
     "body": string,
     "category": string [reduce | reuse],
-    "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+    "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
     "photo": string[]
 }
 ```
@@ -150,7 +169,7 @@ Response:
         "source": string,
         "body": string,
         "category": string [reduce | reuse],
-        "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+        "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
         "photo": string[],
         "createdAt": timestamp,
         "updatedAt": timestamp,
@@ -161,7 +180,7 @@ Response:
 
 ### Retrieving all Articles
 
--   [Get Articles](#articles)
+-   [Get Articles](#get-articles)
 
     GET /api/articles
 
@@ -180,7 +199,7 @@ Response:
             "source": string,
             "body": string,
             "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
             "photo": string[]
         }
     ]
@@ -189,33 +208,31 @@ Response:
 
 ### Retrieving Article by Id
 
--   [Get Article by Id](#article-byId)
+-   [Get Article by Id](#get-article-by-id)
 
     GET /api/article/:articleId
 
 ```JSON
 {
     "success": true,
-    "data": [
-        {
-            "createdAt": timestamp,
-            "updatedAt": timestamp,
-            "id": articleId,
-            "title": string,
-            "author": string,
-            "source": string,
-            "body": string,
-            "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
-            "photo": string[]
-        }
-    ]
+    "data": {
+        "createdAt": timestamp,
+        "updatedAt": timestamp,
+        "id": articleId,
+        "title": string,
+        "author": string,
+        "source": string,
+        "body": string,
+        "category": string [reduce | reuse],
+        "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+        "photo": string[]
+    }
 }
 ```
 
 ### Retrieving filtered Article data
 
--   [Get Filtered Article](#filter-articles)
+-   [Get Filtered Article](#get-filtered-articles)
 
     GET /api/articles?`params`=`value`
 
@@ -242,18 +259,20 @@ Response:
             "source": string,
             "body": string,
             "category": "reduce",
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
             "photo": string[]
-        }
+        },
+        ...
     ]
 }
 ```
 
 #### Fitering by Category Garbage
 
--   ?categoryGarbage=`botolkaca` | `botolplastik` | `kaleng` | `kardus` | `karet` | `kertas` | `plastik` | `sedotan`
+-   ?garbagecategory=`botolkaca` | `botolplastik` | `kaleng` | `kardus` |
+    `karet` | `kertas` | `plastik` | `sedotan`
 
-    GET /api/articles?categoryGarbage=botolkaca
+    GET /api/articles?garbagecategory=botolkaca
 
 Response:
 
@@ -270,9 +289,10 @@ Response:
             "source": string,
             "body": string,
             "category": string,
-            "garbageCategory": "botolkaca",
+            "garbagecategory": "botolkaca",
             "photo": string[]
-        }
+        },
+        ...
     ]
 }
 ```
@@ -281,7 +301,7 @@ Response:
 
 -   ?size=`1` | `2` | `...` | `integer`
 
-    GET /api/articles?size=1
+    GET /api/articles?size=2
 
 Response:
 
@@ -298,9 +318,10 @@ Response:
             "source": string,
             "body": string,
             "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
             "photo": string[]
-        }
+        },
+        ...
     ]
 }
 ```
@@ -326,10 +347,149 @@ Response:
             "source": string,
             "body": string,
             "category": string [reduce | reuse],
-            "garbageCategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
             "photo": string[]
-        }
+        },
+        ...
     ]
+}
+```
+
+## Liked Articles
+
+Users can like the articles and save to the table, each has primary key article and user.
+
+### Add Article to Like
+
+-   [Post Like](#post-like)
+
+    POST /api/article/:articleId/like
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Request:
+
+```JSON
+{
+    "articleId": string,
+    "userId": string
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "createdAt": timestamp,
+        "updatedAt": timestamp,
+        "id": integer,
+        "title": string,
+        "author": string,
+        "source": string,
+        "body": string,
+        "category": string [reduce | reuse],
+        "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+        "photo": string[]
+        "liked": true
+    }
+}
+```
+
+### Get Article from Like
+
+-   [Get Like](#get-like)
+
+    GET /api/article/user/like
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Request:
+
+```JSON
+{
+    "userId": integer
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": [
+        {
+            "createdAt": timestamp,
+            "updatedAt": timestamp,
+            "id": integer,
+            "title": string,
+            "author": string,
+            "source": string,
+            "body": string,
+            "category": "reduce",
+            "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+            "photo": string[],
+            "liked": true
+        },
+        ...
+    ]
+}
+```
+
+### Remove Article from Like
+
+-   [Delete Like](#delete-like)
+
+    POST /api/article/:articleId/unlike
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Request:
+
+```JSON
+{
+    "articleId": string,
+    "userId": string
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "createdAt": timestamp,
+        "updatedAt": timestamp,
+        "id": integer,
+        "title": string,
+        "author": string,
+        "source": string,
+        "body": string,
+        "category": string [reduce | reuse],
+        "garbagecategory": string [botolkaca | botolplastik | kaleng | kardus | karet | kertas | plastik | sedotan],
+        "photo": string[]
+        "liked": false
+    }
 }
 ```
 
@@ -348,7 +508,7 @@ Contains data on 8 items in the form of a list including:
 
 ### Adding Garbage
 
--   [Post Garbage](#garbage)
+-   [Post Garbage](#post-garbage)
 
     POST /api/garbage
 
@@ -383,7 +543,7 @@ Response:
 
 ### Retrieving all Garbages
 
--   [Get Garbages](#garbages)
+-   [Get Garbages](#get-garbages)
 
     GET /api/garbages
 
@@ -396,7 +556,7 @@ Response:
         {
             "createdAt": timestamp,
             "updatedAt": timestamp,
-            "id": string,
+            "id": integer,
             "name": string,
             "price": integer,
             "image": string
@@ -406,16 +566,121 @@ Response:
 }
 ```
 
+### Retrieve Garbage Details by Id
+
+-   [Get Garbages by Id](#get-garbage-by-id)
+
+    GET /api/garbage/id/:garbageId
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "createdAt": timestamp,
+        "updatedAt": timestamp,
+        "id": garbageId,
+        "name": string,
+        "price": integer,
+        "image": string
+    }
+}
+```
+
+### Retrieve Garbage Details by Name
+
+-   [Get Garbages by Name](#get-garbage-by-name)
+
+    GET /api/garbage/name/:garbageName
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "createdAt": timestamp,
+        "updatedAt": timestamp,
+        "id": integer,
+        "name": garbageName,
+        "price": integer,
+        "image": string
+    }
+}
+```
+
 ## Detection
 
-To perform visual detection in the form of an image that will be predicted
-at the Vertex AI endpoint, then return the results.
+To perform visual detection in the form of an image that will be predicted at
+the Vertex AI endpoint, then return the results.
+
+### Save Image for Object Detection
+
+-   [Save Detection](#save-detection)
+
+    POST /api/detection
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Request:
+
+```JSON
+{
+    "label": string,
+    "image": string,
+    "total": number
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": [
+        {
+            "id": integer,
+            "image": string,
+            "label": string,
+            "scores": [
+                integer
+            ],
+            "boundingBoxes": [
+                [
+                    integer,
+                    integer,
+                    integer,
+                    integer
+                ]
+            ],
+            "total": integer,
+            "createdAt": timestamp
+        },
+        ...
+    ]
+}
+```
 
 ### Request Image for Object Detection
 
--   [Detection](#detection)
+-   [Request Detection](#post-request-detection)
 
-    POST /api/detection
+    POST /api/detection/detect
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
 
 Request:
 
@@ -429,24 +694,190 @@ Response:
 ```JSON
 {
     "success": true,
-    "data": {
-        "image": string,
-        "result": {
-            "bounding_boxes": [
+    "data": [
+        {
+            "id": integer,
+            "image": string,
+            "label": string,
+            "scores": [
+                integer
+            ],
+            "boundingBoxes": [
                 [
-                    number,
-                    number,
-                    number,
-                    number
+                    integer,
+                    integer,
+                    integer,
+                    integer
                 ]
             ],
-            "label_detections": [
-                string
-            ],
+            "total": integer,
+            "createdAt": timestamp
+        },
+        ...
+    ]
+}
+```
+
+### Retrieve the Object Detection
+
+-   [Get Detection](#get-detection)
+
+    GET /api/detections
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": [
+        {
+            "id": integer,
+            "image": string,
+            "label": string,
             "scores": [
-                number
+                integer
+            ],
+            "boundingBoxes": [
+                [
+                    integer,
+                    integer,
+                    integer,
+                    integer
+                ]
+            ],
+            "total": integer,
+            "createdAt": timestamp
+        },
+        ...
+    ]
+}
+```
+
+### Retrieve the Object Detection by Id
+
+-   [Get Detection](#get-detection-by-id)
+
+    GET /api/detection/:id
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "id": integer,
+        "image": string,
+        "label": string,
+        "scores": [
+            integer
+        ],
+        "boundingBoxes": [
+            [
+                integer,
+                integer,
+                integer,
+                integer
             ]
-        }
+        ],
+        "total": integer,
+        "createdAt": timestamp
+    }
+}
+```
+
+### Update the Object Detection
+
+-   [Update Detection](#update-detection)
+
+    PUT /api/detection/:id
+
+Request:
+
+```JSON
+{
+    "id": integer,
+    "total": integer
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "id": integer,
+        "image": string,
+        "label": string,
+        "scores": [
+            integer
+        ],
+        "boundingBoxes": [
+            [
+                integer,
+                integer,
+                integer,
+                integer
+            ]
+        ],
+        "total": integer,
+        "createdAt": timestamp
+    }
+}
+```
+
+### Delete the Object Detection
+
+-   [Delete Detection](#delete-detection)
+
+    DELETE /api/detection/:id
+
+Authorization with Bearer Token:
+
+```JSON
+{
+    "token": string
+}
+```
+
+Response:
+
+```JSON
+{
+    "success": true,
+    "data": {
+        "id": integer,
+        "image": string,
+        "label": string,
+        "scores": [
+            integer
+        ],
+        "boundingBoxes": [
+            [
+                integer,
+                integer,
+                integer,
+                integer
+            ]
+        ],
+        "total": integer,
+        "createdAt": timestamp
     }
 }
 ```
